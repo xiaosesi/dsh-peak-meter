@@ -4,57 +4,22 @@
   "description": "DSH 左下角峰谷时段与人民币 token 花费徽标",
   "license": "MIT",
   "type": "module",
-  "main": "./src/index.js",
+  "main": "./dist/index.js",
   "exports": {
-    ".": "./src/index.js",
-    "./client": "./src/client.js",
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
     "./package.json": "./package.json"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/xiaosesi/dsh-peak-meter.git"
-  },
+  "repository": { "type": "git", "url": "git+https://github.com/xiaosesi/dsh-peak-meter.git" },
   "homepage": "https://github.com/xiaosesi/dsh-peak-meter#readme",
-  "bugs": {
-    "url": "https://github.com/xiaosesi/dsh-peak-meter/issues"
-  },
-  "engines": {
-    "node": ">=22.19.0"
-  },
-  "files": [
-    "src",
-    "assets",
-    "dsh-plugin.json",
-    "cordis.patch.yml",
-    "README.md",
-    "LICENSE"
-  ],
-  "scripts": {
-    "test": "node --test test/*.test.mjs"
-  },
-  "keywords": [
-    "deepseek",
-    "deepseek-harness",
-    "dsh",
-    "dsh-plugin",
-    "peak",
-    "off-peak",
-    "pricing",
-    "cost",
-    "sidebar"
-  ],
+  "bugs": { "url": "https://github.com/xiaosesi/dsh-peak-meter/issues" },
+  "engines": { "node": ">=22.19.0" },
+  "files": ["dist", "src", "assets", "dsh-plugin.json", "cordis.patch.yml", "README.md", "LICENSE"],
+  "scripts": { "build": "node scripts/build.mjs", "test": "node --test test/*.test.mjs" },
+  "keywords": ["deepseek", "deepseek-harness", "dsh", "dsh-plugin", "peak", "off-peak", "pricing", "cost", "sidebar"],
   "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-ui-slots"
-      ],
-      "immediately": false
-    }
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "inject": ["@deepseek-ai/dsh-client-runtime", "@deepseek-ai/dsh-client-ui-slots"], "immediately": false }
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
@@ -69,5 +34,6 @@
     "@deepseek-ai/dsh-client-ui-slots": { "optional": true },
     "@deepseek-ai/dsh-host-webserver": { "optional": true },
     "react": { "optional": true }
-  }
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
 }
