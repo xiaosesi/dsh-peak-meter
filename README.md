@@ -40,13 +40,23 @@ DeepSeek Harness（DSH）桌面端 / `dsh web` 左下角常驻一行峰谷时段
 
 ## 安装
 
-仓库只包含源码，不包含 `dist/`、tgz 或本机安装副本。构建后按 DSH 插件方式安装：
+仓库同时包含源码和编译产物。推荐从 GitHub Release 下载 `dsh-peak-meter-0.1.0.tgz`，或直接用仓库安装：
 
 ```bash
+# 本地 tgz
+dsh plugin --profile web add ./dsh-peak-meter-0.1.0.tgz
+
+# 直接从仓库安装（仓库内已包含 dist）
 dsh plugin --profile web add github:xiaosesi/dsh-peak-meter
 ```
 
 桌面端和 `dsh web` 是两个独立 profile，需要分别安装。安装后重启 DSH。
+
+## 发布
+
+- GitHub Release `v0.1.0` 附带编译好的 `dsh-peak-meter-0.1.0.tgz` 和 SHA256 校验文件。
+- 同仓库 `dist/` 是可被 DSH 直接加载的编译产物。
+- `release/` 保存发布说明；发布工作流在 `.github/workflows/release.yml`。
 
 ## 目录
 
@@ -54,7 +64,10 @@ dsh plugin --profile web add github:xiaosesi/dsh-peak-meter
 src/core.js       纯北京时间/峰谷/计价/格式化逻辑
 src/index.js      宿主半：节假日、JSONL 账本、session/event、POST 状态路由
 src/client.js     客户端半：sidebar.footer.action 徽标、30s 轮询、1s 倒计时
+dist/             编译后的宿主 + 客户端产物
 assets/           节假日兜底数据
+scripts/build.mjs 编译脚本
+release/          GitHub Release 说明
 dsh-plugin.json   DSH Community v0.15 宿主清单
 cordis.patch.yml  bundle 插入行
 test/             纯逻辑单元测试
@@ -64,7 +77,7 @@ test/             纯逻辑单元测试
 
 - 账本：`$DSH_HOME/storages/dsh-peak-meter/ledger/<profile>-<pid>.jsonl`
 - 节假日缓存：`$DSH_HOME/cache/dsh-peak-meter/holiday/<year>.json`
-- 账本从插件首次运行开始记录，不回填安装前的历史会话。
+- 账本从插件首次运行开始记录，不回填安装前历史会话。
 
 ## 测试
 
