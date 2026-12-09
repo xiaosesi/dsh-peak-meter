@@ -1,0 +1,4 @@
+# dsh-peak-meter bundle：向组合挂载 dsh-peak-meter（Node half 注册峰谷/计价路由）
+- insert:
+    - id: peak-meter
+      name: dsh-peak-meter
