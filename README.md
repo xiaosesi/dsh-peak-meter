@@ -43,8 +43,11 @@ DeepSeek Harness（DSH）桌面端 / `dsh web` 左下角常驻一行峰谷时段
 仓库同时包含源码和编译产物。推荐从 GitHub Release 下载 `dsh-peak-meter-0.1.0.tgz`，或直接用仓库安装：
 
 ```bash
-# 本地 tgz
+# 本地 tgz（web profile）
 dsh plugin --profile web add ./dsh-peak-meter-0.1.0.tgz
+
+# 桌面端 profile
+dsh plugin --profile desktop add ./dsh-peak-meter-0.1.0.tgz
 
 # 直接从仓库安装（仓库内已包含 dist）
 dsh plugin --profile web add github:xiaosesi/dsh-peak-meter
@@ -77,7 +80,7 @@ test/             纯逻辑单元测试
 
 - 账本：`$DSH_HOME/storages/dsh-peak-meter/ledger/<profile>-<pid>.jsonl`
 - 节假日缓存：`$DSH_HOME/cache/dsh-peak-meter/holiday/<year>.json`
-- 账本从插件首次运行开始记录，不回填安装前历史会话。
+- 账本从插件首次运行开始记录，不回填安装前的历史会话。
 
 ## 测试
 
