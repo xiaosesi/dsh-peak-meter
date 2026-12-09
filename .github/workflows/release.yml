@@ -27,47 +27,22 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Commit compiled dist
-        continue-on-error: true
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist
-          if git diff --cached --quiet; then
-            echo "dist unchanged"
-          else
-            git commit -m "chore: update compiled dist [skip ci]"
-            git push
-          fi
-
       - name: Pack
         run: |
           mkdir -p release
           npm pack --pack-destination release
 
-      - name: Read version
-        id: version
-        run: echo "version=$(node -p \"require('./package.json').version\")" >> "$GITHUB_OUTPUT"
+      - name: Checksum
+        run: sha256sum release/*.tgz > release/SHA256SUMS.txt
 
-      - name: Check whether release exists
-        id: check
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if gh release view "v${{ steps.version.outputs.version }}" >/dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Create release
-        if: steps.check.outputs.exists == 'false'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cd release
-          sha256sum ./*.tgz > SHA256SUMS.txt
-          gh release create "v${{ steps.version.outputs.version }}" ./*.tgz SHA256SUMS.txt \
-            --title "v${{ steps.version.outputs.version }}" \
-            --notes-file RELEASE_NOTES.md \
-            --target "$GITHUB_SHA"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: v0.1.0
+          body_path: release/RELEASE_NOTES.md
+          files: |
+            release/*.tgz
+            release/SHA256SUMS.txt
+          draft: false
+          prerelease: false
